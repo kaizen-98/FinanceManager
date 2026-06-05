@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Accounts</title>
+</head>
+<body>
+
+<h1>Accounts</h1>
+
+<a href="/accounts/new">Create Account</a>
+
+<table border="1">
+
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Balance</th>
+        <th>Type</th>
+    </tr>
+
+    <tr th:each="account : ${accounts}">
+        <td th:text="${account.id}"></td>
+        <td th:text="${account.name}"></td>
+        <td th:text="${account.balance}"></td>
+        <td th:text="${account.type}"></td>
+    </tr>
+
+</table>
+
+</body>
+</html>

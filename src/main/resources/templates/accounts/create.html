@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Create Account</title>
+</head>
+<body>
+
+<h1>Create Account</h1>
+
+<form th:action="@{/accounts}" th:object="${account}" method="post">
+
+    <label>Account Name</label>
+    <input type="text" th:field="*{name}">
+
+    <br><br>
+
+    <label>Account Type</label>
+
+    <select th:field="*{type}">
+        <option th:each="type : ${accountTypes}"
+                th:value="${type}"
+                th:text="${type}">
+        </option>
+    </select>
+
+    <br><br>
+
+    <button type="submit">Create Account</button>
+
+</form>
+
+</body>
+</html>
